@@ -93,5 +93,5 @@ content is ready to cut over — the live app keeps serving these 36 topics in t
 - Backend (Railway): `https://api.turul.academy` — **deploys via `railway up --service
   turul-academy-api` (CLI, manual) — does NOT auto-deploy on git push.** This bit the History
   rollout once (pushed code sat undeployed for weeks); don't forget it for Physics.
-- Frontend (Vercel): `turul.academy` — auto-deploys on push to `main`.
+- Frontend (Vercel): `turul.academy` — deployed by hand since 2026-12-26 (`CLAUDE.md`).
 - Generators run on OpenRouter (key in `backend/.env`), separate from Claude usage.

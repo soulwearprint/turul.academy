@@ -5,7 +5,7 @@ An adaptive learning platform for Hungarian students grades 5-12.
 Subjects: History + Physics (launch). NAT-aligned content, multi-modal lessons, teacher-validated.
 
 ## URLs
-- Frontend: https://turul.academy (Vercel)
+- Frontend: https://turul.academy (Vercel project `turul-academy`; deployed by hand, see below)
 - Backend: https://api.turul.academy (Railway)
 - Supabase: https://tqsrwhvvghryycgsxfsj.supabase.co  (Turul ACADEMY, org support@turul.app)
 
@@ -37,6 +37,14 @@ cd frontend && npm install
 cp .env.example .env.local  # fill in env vars
 npm run dev
 ```
+
+## Deploying the website
+No push deploys it (owner, 2026-12-26): Academy, Turul and Kriton share 100 Vercel deployments in 24 hours and kept running out. After a merge into `main` that changes `frontend/`:
+1. Before merging, run `npm run build` in `frontend/`: no Vercel check does it any more.
+2. Vercel dashboard → `turul-academy` → Deployments → Create Deployment → `main` (or the Vercel connector's `create_deployment` with `target: production`).
+3. Wait for READY and open the site. "Deployment rate limited" means try again later.
+
+A preview of a branch is made the same way, without production.
 
 ## Critical rules
 
