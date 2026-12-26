@@ -110,6 +110,18 @@ export const api = {
     activity:   (token)        => get('/api/progress/me/activity', token),
     resetAll:   (token)        => del('/api/progress/me?confirm=RESET', token),
   },
+  family: {
+    children:   (token)            => get('/api/family/children', token),
+    addChild:   (body, token)      => post('/api/family/children', body, token),
+    resetCode:  (id, token)        => post(`/api/family/children/${id}/reset-code`, {}, token),
+    summary:    (id, token)        => get(`/api/family/children/${id}/summary`, token),
+    setConsent: (id, body, token)  => post(`/api/family/children/${id}/consent`, body, token),
+    exportData: (id, token)        => getBlob(`/api/family/children/${id}/export`, token),
+    remove:     (id, token)        => del(`/api/family/children/${id}?confirm=DELETE`, token),
+  },
+  child: {
+    login: (code) => post('/api/child/login', { code }, null),
+  },
   reports: {
     create:   (body, token)    => post('/api/reports', body, token),
     summary:  (token)          => get('/api/reports/summary', token),

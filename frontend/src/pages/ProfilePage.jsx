@@ -24,12 +24,14 @@ export default function ProfilePage() {
   const [confirmingSignOut, setConfirmingSignOut] = useState(false)
   const [confirmingReset, setConfirmingReset] = useState(false)
   const [resetState, setResetState] = useState(null)   // null | 'busy' | 'done' | 'error'
+  const [isChild, setIsChild] = useState(false)     // a parent created this account: no self-delete, no adding children
   const [reports, setReports] = useState(null)          // { reviewer, open } — reviewers see the queue link
 
   const token = session?.access_token
 
   useEffect(() => {
     api.account.me(token)
+      .then(p => { setIsChild(!!p.is_child); return p })
       .then(p => setForm({
         display_name: p.display_name ?? '',
         grade: p.grade ?? 7,
@@ -205,11 +207,18 @@ export default function ProfilePage() {
           )}
         </div>
 
+        {isChild ? (
+          <p className="pt-3 mt-1 border-t border-slate-100 text-sm text-slate-500">{t('family.child.note')}</p>
+        ) : (
         <div className="pt-3 mt-1 border-t border-slate-100">
+          <Link to="/family" className="block w-full text-center text-sm font-semibold text-slate-500 py-2.5 hover:text-turul-blue">
+            {t('family.link')}
+          </Link>
           <Link to="/profile/delete" className="block w-full text-center text-sm font-semibold text-slate-500 py-2.5 hover:text-red-500">
             {t('delete.link')}
           </Link>
         </div>
+        )}
 
         {/* Sign out — visually separated + requires confirmation, so it can't be
             mistaken for a "close settings" action (users have tapped it by accident). */}

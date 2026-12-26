@@ -31,7 +31,8 @@ async def get_profile(user: SupabaseUser = Depends(get_current_user)):
     profiles = await db_get("user_profiles", {"id": f"eq.{user.id}", "select": "*"}, service=True)
     if not profiles:
         raise HTTPException(status_code=404, detail="Profile not found")
-    return profiles[0]
+    # A child account (created by a parent) cannot delete itself or add children; the app hides those.
+    return {**profiles[0], "is_child": await active_guardianship_of(user.id) is not None}
 
 
 @router.post("/me")
@@ -91,6 +92,8 @@ async def delete_my_account(confirm: str = "", user: SupabaseUser = Depends(get_
     """Delete the account and all its data. Irreversible; ?confirm=DELETE so a stray request can't do it."""
     if confirm != "DELETE":
         raise HTTPException(status_code=422, detail="Pass confirm=DELETE to delete the account")
+    if await active_guardianship_of(user.id):
+        raise HTTPException(status_code=403, detail="Ask your parent to delete this account")
     await delete_user(user.id)
     return {"ok": True}
 
