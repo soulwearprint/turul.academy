@@ -26,8 +26,10 @@ export const translations = {
   'auth.loading':      { hu: '...',              en: '...' },
   'auth.tagline':      { hu: 'A te AI tanulótársad, aki együtt fejlődik veled — az 5. osztálytól az érettségiig.',
                          en: 'Your AI study companion that grows with you — from Grade 5 to graduation.' },
-  'auth.legal':        { hu: 'A folytatással elfogadod a feltételeket és az adatkezelési tájékoztatót.',
-                         en: 'By continuing you accept the Terms and Privacy Policy.' },
+  'auth.age':          { hu: 'Elmúltam 16 éves, vagy a szülőm, gondviselőm hozza létre nekem ezt a fiókot, és hozzájárul az adataim kezeléséhez.',
+                         en: 'I am 16 or older, or my parent or guardian is creating this account for me and consents to the use of my data.' },
+  'privacy.link':      { hu: 'Adatkezelési tájékoztató', en: 'Privacy Policy' },
+  'privacy.back':      { hu: '← Vissza a Turulhoz',      en: '← Back to Turul' },
 
   // ── Onboarding ───────────────────────────────────────────
   'onboard.name.q':       { hu: 'Hogy szólítsunk?',           en: 'What should we call you?' },

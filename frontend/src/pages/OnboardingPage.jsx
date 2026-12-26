@@ -18,7 +18,6 @@ export default function OnboardingPage() {
   const [form, setForm] = useState({
     display_name: '',
     grade: 7,
-    birth_year: new Date().getFullYear() - 13,
     preferred_mode: 'text',
     language: lang,
     gamification_level: 'light',

@@ -4,6 +4,27 @@ _Durable TODO list for ideas/fixes not yet scheduled into an active handoff. Dis
 `HANDOFF_*.md` files, which are "how to resume in-progress work" — this is "don't lose this
 idea when a session gets archived." Added 2026-07-07._
 
+## Accounts and data protection (owner, 2026-12-26)
+
+- **TODO: Terms page.** None exists; the sign-in page no longer asks people to accept one. Hungarian and English, next
+  to `/privacy` (same pattern: `frontend/src/content/privacy.js`, `PrivacyPage.jsx`, a parity test).
+- **TODO: Delete data page, reached from Profile.** Today only „Összes haladás törlése” exists; deleting the account
+  means an email to support. Wanted: delete the account and everything in it, and save a copy of the data first. Most
+  user tables go with the `auth.users` row (`ON DELETE CASCADE`); `content_reports` stay without the user. Then update
+  the „Hogyan törölheted az adataidat?” section of the privacy page in both languages.
+- **TO THINK ABOUT: child accounts under a parent's account.** Most users are under 18, and a child using the parent's
+  own account is not elegant. Not decided. A possible shape:
+  - The parent signs up with their own email, confirms it, consents, and adds one or more children (nickname, grade).
+  - Each child has their own sign-in without an email address, for example a nickname and a code, or a QR code the parent
+    shows once, and their own progress and Turul.
+  - The parent sees the progress, can reset the code, withdraw consent, and delete the child's account.
+  - To decide: how a child signs in on Supabase Auth, what the parent may see of an older pupil, what happens at 16
+    (hand the account over to the pupil), and how existing accounts move.
+  - This would replace the tick box at sign-up („Elmúltam 16 éves, vagy a szülőm…”), which is weak proof of consent.
+    **Before pupils are invited**, either this or a confirmation email to the parent has to exist. `parent_email` and
+    `parental_consent_at` are already in `user_profiles`; the under-13 check in `account.py` needs a birth year, which
+    the app does not ask for.
+
 ## Product features
 
 - **Felolvasás (read aloud / audiobook mode) — built and merged 2026-10-01 (#9); migration v11 applied; Piper pilot for PHYS-78-03 uploaded (92 of 92 text cards, voice `hu_HU-anna-medium`, 12.5 MB); no other Téma has audio yet.** A „Lecke meghallgatása” button

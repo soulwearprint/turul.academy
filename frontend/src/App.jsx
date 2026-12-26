@@ -21,6 +21,7 @@ import NatLessonPage from './pages/NatLessonPage'
 import NatTopicQuizPage from './pages/NatTopicQuizPage'
 import ReviewPage from './pages/ReviewPage'
 import ReportQueuePage from './pages/ReportQueuePage'
+import PrivacyPage from './pages/PrivacyPage'
 
 function RequireAuth({ children }) {
   const { session, loading } = useAuth()
@@ -46,6 +47,7 @@ export default function App() {
           <Routes>
             {/* Public */}
             <Route path="/login" element={<RedirectIfAuth><LoginPage /></RedirectIfAuth>} />
+            <Route path="/privacy" element={<PrivacyPage />} />
 
             {/* Protected */}
             <Route path="/" element={<RequireAuth><HomePage /></RequireAuth>} />
