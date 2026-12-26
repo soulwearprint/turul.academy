@@ -69,9 +69,9 @@ export const privacy = {
       { id: 'delete', title: 'Hogyan törölheted az adataidat?', body: [
         [
           ['A haladásodat', 'magad is törölheted: Profil → Összes haladás törlése. A fiókod, a profilod és a tantárgyaid megmaradnak.'],
-          ['A fiókodat', `kérésre töröljük: írj a ${CONTACT_EMAIL} címre arról az e-mail-címről, amellyel regisztráltál. Ezzel törlődik a fiókod, a profilod és minden tanulási adatod.`],
+          ['A fiókodat', `magad is törölheted: Profil → Adataim törlése, ahol előtte másolatot is letölthetsz az adataidról. Ezzel törlődik a fiókod, a profilod és minden tanulási adatod. Ha nem sikerül, írj a ${CONTACT_EMAIL} címre arról az e-mail-címről, amellyel regisztráltál.`],
         ],
-        'Az elküldött hibajelzések megmaradnak, de a fiók törlése után már nem kapcsolódnak hozzád.',
+        'Az elküldött hibajelzések megmaradnak, de a fiók törlésekor a hozzájuk írt megjegyzést is töröljük, és már nem kapcsolódnak hozzád.',
       ] },
       { id: 'rights', title: 'Milyen jogaid vannak?', body: [
         `Kérheted, hogy megmutassuk, kijavítsuk vagy töröljük az adataidat, hogy másolatot adjunk róluk, vagy hogy korlátozzuk a kezelésüket, és tiltakozhatsz is ellene. Ehhez írj a ${CONTACT_EMAIL} címre.`,
@@ -138,9 +138,9 @@ export const privacy = {
       { id: 'delete', title: 'How can you delete your data?', body: [
         [
           ['Your progress:', 'delete it yourself under Profile → Reset all progress. Your account, profile and subjects stay.'],
-          ['Your account:', `we delete it on request. Write to ${CONTACT_EMAIL} from the email address you signed up with. This deletes your account, your profile and all your learning data.`],
+          ['Your account:', `you can delete it yourself under Profile → Delete my data, where you can first download a copy of your data. This deletes your account, your profile and all your learning data. If that does not work, write to ${CONTACT_EMAIL} from the email address you signed up with.`],
         ],
-        'Error reports you have sent stay, but once your account is deleted they are no longer linked to you.',
+        'Error reports you have sent stay, but when your account is deleted we also delete the comment you wrote on them, and they are no longer linked to you.',
       ] },
       { id: 'rights', title: 'What are your rights?', body: [
         `You can ask us to show, correct or delete your data, to give you a copy, or to restrict how we use it, and you can object to its use. Write to ${CONTACT_EMAIL}.`,

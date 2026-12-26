@@ -30,7 +30,7 @@ create table public.user_profiles (
   parental_consent_at timestamptz
 );
 grant select, insert, update, delete on public.user_profiles to authenticated, service_role;
-insert into auth.users values ('00000000-0000-0000-0000-000000000001'),('00000000-0000-0000-0000-000000000002');
+insert into auth.users values ('00000000-0000-0000-0000-000000000001'),('00000000-0000-0000-0000-000000000002'),('00000000-0000-0000-0000-000000000003');
 SQL
 # Only the role trigger from v8 (the rest of v8 needs the content tables), then v12.
 PSQL -d postgres <<SQL
@@ -38,6 +38,8 @@ $(sed -n '/^CREATE OR REPLACE FUNCTION public.protect_user_role/,/^  FOR EACH RO
 SQL
 PSQL -d postgres -f "$ROOT/database/migrations/v12_protect_consent_fields.sql"
 PSQL -d postgres -f "$ROOT/database/migrations/v12_protect_consent_fields.sql"   # idempotent
+PSQL -d postgres -f "$ROOT/database/migrations/v13_birth_month.sql"
+PSQL -d postgres -f "$ROOT/database/migrations/v13_birth_month.sql"   # idempotent
 
 PSQL -d postgres <<'SQL'
 -- helper: expect a statement to fail with 42501 as the given role
@@ -76,7 +78,19 @@ select pg_temp.denied('authenticated', $$update public.user_profiles set parenta
 select pg_temp.denied('authenticated', $$update public.user_profiles set birth_year = 1990 where id = '00000000-0000-0000-0000-000000000001'$$);
 select pg_temp.denied('authenticated', $$update public.user_profiles set parent_email = null where id = '00000000-0000-0000-0000-000000000001'$$);
 select pg_temp.denied('anon', $$update public.user_profiles set parent_email = 'z@example.org' where id = '00000000-0000-0000-0000-000000000002'$$);
+-- birth_month (v13) is covered too
+select pg_temp.allowed('service_role', $$update public.user_profiles set birth_month = 5 where id = '00000000-0000-0000-0000-000000000001'$$);
+select pg_temp.denied('authenticated', $$update public.user_profiles set birth_month = 6 where id = '00000000-0000-0000-0000-000000000001'$$);
+select pg_temp.denied('authenticated', $$insert into public.user_profiles(id,birth_month) values ('00000000-0000-0000-0000-000000000003', 3)$$);
+select pg_temp.denied('authenticated', $$update public.user_profiles set birth_month = 13 where id = '00000000-0000-0000-0000-000000000002'$$);  -- trigger or CHECK, either way refused
+-- the CHECK itself rejects an impossible month even for the backend
+select set_config('request.jwt.claim.role', 'service_role', false);
+do $$ begin
+  begin update public.user_profiles set birth_month = 13 where id = '00000000-0000-0000-0000-000000000001';
+  exception when check_violation then return; end;
+  raise exception 'CHECK did not reject birth_month 13';
+end $$;
 -- v8's role trigger still works next to it
 select pg_temp.denied('authenticated', $$update public.user_profiles set role = 'admin' where id = '00000000-0000-0000-0000-000000000002'$$);
 SQL
-echo "OK: consent/age fields are server-only; v12 is idempotent"
+echo "OK: consent/age fields are server-only; v12/v13 are idempotent"
