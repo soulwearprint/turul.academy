@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useLang } from '../contexts/LanguageContext'
 import TurulPortrait from '../components/TurulPortrait'
@@ -11,6 +11,7 @@ export default function LoginPage() {
   const [mode, setMode] = useState('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [ageOk, setAgeOk] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -93,6 +94,19 @@ export default function LoginPage() {
               />
             </div>
 
+            {mode === 'signup' && (
+              <label className="flex items-start gap-3 text-sm text-slate-600 leading-snug">
+                <input
+                  type="checkbox"
+                  required
+                  checked={ageOk}
+                  onChange={e => setAgeOk(e.target.checked)}
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-turul-blue"
+                />
+                {t('auth.age')}
+              </label>
+            )}
+
             {error && (
               <div className="bg-red-50 text-red-600 text-sm rounded-xl px-4 py-3 border border-red-100">
                 {error}
@@ -105,8 +119,8 @@ export default function LoginPage() {
           </form>
         </div>
 
-        <p className="text-center text-xs text-slate-400 mt-6 max-w-xs mx-auto leading-relaxed">
-          {t('auth.legal')}
+        <p className="text-center text-sm mt-6">
+          <Link to="/privacy" className="text-slate-500 underline underline-offset-2">{t('privacy.link')}</Link>
         </p>
       </div>
     </div>

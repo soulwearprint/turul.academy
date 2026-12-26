@@ -235,6 +235,10 @@ export default function ProfilePage() {
             </button>
           )}
         </div>
+
+        <p className="text-center text-sm">
+          <Link to="/privacy" className="text-slate-500 underline underline-offset-2">{t('privacy.link')}</Link>
+        </p>
       </div>
 
       <BottomNav />
