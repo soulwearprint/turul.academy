@@ -156,6 +156,6 @@ appropriateness are advisory · 54 NEW NAT topics (old 98 left for the live app 
 ## Infra quick-ref
 - Academy Supabase: `tqsrwhvvghryycgsxfsj` (account support@turul.app). **MCP: use `supabase-turul`.**
 - Backend (Railway): `https://api.turul.academy` — redeploy `cd backend && railway up --service turul-academy-api`.
-- Frontend (Vercel): `turul.academy` — git push to `main` auto-deploys (root dir = `frontend`).
+- Frontend (Vercel): `turul.academy` — deployed by hand since 2026-12-26 (`CLAUDE.md`; root dir = `frontend`).
 - Generators run on OpenRouter (key in `backend/.env`) — do NOT consume Claude limits.
 - ⚠️ Open security TODO: rotate the OpenRouter key (leaked to terminal earlier). Supabase service key already rotated.
