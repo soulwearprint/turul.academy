@@ -22,6 +22,7 @@ import NatTopicQuizPage from './pages/NatTopicQuizPage'
 import ReviewPage from './pages/ReviewPage'
 import ReportQueuePage from './pages/ReportQueuePage'
 import PrivacyPage from './pages/PrivacyPage'
+import AgePage from './pages/AgePage'
 
 function RequireAuth({ children }) {
   const { session, loading } = useAuth()
@@ -52,6 +53,7 @@ export default function App() {
             {/* Protected */}
             <Route path="/" element={<RequireAuth><HomePage /></RequireAuth>} />
             <Route path="/onboarding" element={<RequireAuth><OnboardingPage /></RequireAuth>} />
+            <Route path="/age" element={<RequireAuth><AgePage /></RequireAuth>} />
             <Route path="/subjects" element={<RequireAuth><SubjectsPage /></RequireAuth>} />
             <Route path="/subjects/:subjectId/topics" element={<RequireAuth><TopicsPage /></RequireAuth>} />
             <Route path="/subjects/:subjectId/topics/:topicId" element={<RequireAuth><TopicDetailPage /></RequireAuth>} />

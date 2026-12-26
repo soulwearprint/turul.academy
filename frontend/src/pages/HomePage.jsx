@@ -26,6 +26,8 @@ export default function HomePage() {
         // GET /api/account/me throws 404 when the profile doesn't exist.
         const prof = await api.account.me(token)
         setProfile(prof)
+        // Accounts made before the age statement have no birth month/year: ask once.
+        if (!prof.birth_year || !prof.birth_month) { navigate('/age'); return }
         const [enrolled, prog] = await Promise.all([
           api.account.subjects(token),
           api.progress.me(token),

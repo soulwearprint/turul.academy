@@ -313,6 +313,15 @@ export const translations = {
   'progress.reset.lesson.cta': { hu: 'Igen, törlöm',     en: 'Yes, reset' },
 
   // ── Profile ──────────────────────────────────────────────
+  'age.title':          { hu: 'Mikor születtél?', en: 'When were you born?' },
+  'age.why':            { hu: 'Csak a hónapot és az évet kérjük. Ebből tudjuk, hogy egyedül használhatod-e az appot, vagy a szüleid hozzájárulása is kell. Később csak az ügyfélszolgálaton keresztül módosítható.', en: 'We only ask for the month and the year. It tells us whether you can use the app on your own or your parent’s consent is needed too. It can only be changed later through support.' },
+  'age.month':          { hu: 'Hónap', en: 'Month' },
+  'age.year':           { hu: 'Év', en: 'Year' },
+  'age.parent':         { hu: 'Szülő vagy gondviselő e-mail-címe', en: 'Parent or guardian email' },
+  'age.parent.why':     { hu: '13 év alatt a szülő e-mail-címe kötelező.', en: 'Under 13 a parent’s email is required.' },
+  'age.save':           { hu: 'Tovább', en: 'Continue' },
+  'age.error':          { hu: 'Nem sikerült elmenteni. Ellenőrizd az adatokat, és próbáld újra.', en: 'Couldn’t save. Check the details and try again.' },
+  'age.privacy':        { hu: 'Adatkezelési tájékoztató', en: 'Privacy notice' },
   'profile.title':       { hu: 'Profil',                 en: 'Profile' },
   'profile.name':        { hu: 'Neved',                  en: 'Your name' },
   'profile.email':       { hu: 'Bejelentkezési e-mail',  en: 'Sign-in email' },

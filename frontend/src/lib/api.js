@@ -116,6 +116,7 @@ export const api = {
     me:       (token)          => get('/api/account/me', token),
     create:   (body, token)    => post('/api/account/me', body, token),
     update:   (body, token)    => patch('/api/account/me', body, token),
+    birthDate: (body, token)   => post('/api/account/me/birth-date', body, token),
     subjects: (token)          => get('/api/account/me/subjects', token),
     enrol:    (sid, token)     => post(`/api/account/me/subjects/${sid}`, {}, token),
   },
