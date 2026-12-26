@@ -9,7 +9,7 @@
  * A section's `body` holds paragraphs (strings) and lists (arrays). A list item is a string or [bold lead, rest].
  */
 export const PRIVACY_UPDATED = '2026-12-26'
-export const CONTACT_EMAIL = 'support@turul.app'
+export const CONTACT_EMAIL = 'support@turul.academy'
 export const MINIMUM_AGE_ALONE = 16
 export const BACKUP_DAYS = 35
 export const INTRADAY_BACKUP_DAYS = 3
