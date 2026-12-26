@@ -1,5 +1,6 @@
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from datetime import date
 from core.auth import get_current_user, SupabaseUser
@@ -76,6 +77,22 @@ async def set_birth_date(body: BirthDate, user: SupabaseUser = Depends(get_curre
 async def update_profile(body: ProfileSetup, user: SupabaseUser = Depends(get_current_user)):
     payload = body.model_dump(exclude_none=True)
     return await db_patch("user_profiles", {"id": f"eq.{user.id}"}, payload, service=True)
+
+
+@router.get("/me/export")
+async def export_my_data(user: SupabaseUser = Depends(get_current_user)):
+    """A copy of everything stored about the signed-in user, as a JSON file download."""
+    data = await export_user_data(user.id, user.email)
+    return JSONResponse(data, headers={"Content-Disposition": 'attachment; filename="turul-adataim.json"'})
+
+
+@router.delete("/me")
+async def delete_my_account(confirm: str = "", user: SupabaseUser = Depends(get_current_user)):
+    """Delete the account and all its data. Irreversible; ?confirm=DELETE so a stray request can't do it."""
+    if confirm != "DELETE":
+        raise HTTPException(status_code=422, detail="Pass confirm=DELETE to delete the account")
+    await delete_user(user.id)
+    return {"ok": True}
 
 
 @router.get("/me/subjects")

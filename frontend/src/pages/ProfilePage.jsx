@@ -205,6 +205,12 @@ export default function ProfilePage() {
           )}
         </div>
 
+        <div className="pt-3 mt-1 border-t border-slate-100">
+          <Link to="/profile/delete" className="block w-full text-center text-sm font-semibold text-slate-500 py-2.5 hover:text-red-500">
+            {t('delete.link')}
+          </Link>
+        </div>
+
         {/* Sign out — visually separated + requires confirmation, so it can't be
             mistaken for a "close settings" action (users have tapped it by accident). */}
         <div className="pt-3 mt-1 border-t border-slate-100">

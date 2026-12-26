@@ -23,6 +23,7 @@ import ReviewPage from './pages/ReviewPage'
 import ReportQueuePage from './pages/ReportQueuePage'
 import PrivacyPage from './pages/PrivacyPage'
 import AgePage from './pages/AgePage'
+import DeleteDataPage from './pages/DeleteDataPage'
 
 function RequireAuth({ children }) {
   const { session, loading } = useAuth()
@@ -64,6 +65,7 @@ export default function App() {
             <Route path="/admin/reports" element={<RequireAuth><ReportQueuePage /></RequireAuth>} />
             <Route path="/turul" element={<RequireAuth><TurulCompanionPage /></RequireAuth>} />
             <Route path="/profile" element={<RequireAuth><ProfilePage /></RequireAuth>} />
+            <Route path="/profile/delete" element={<RequireAuth><DeleteDataPage /></RequireAuth>} />
 
             {/* NAT 3-tier content (preview — topics still is_active=false) */}
             <Route path="/nat" element={<RequireAuth><NatTopicsPage /></RequireAuth>} />

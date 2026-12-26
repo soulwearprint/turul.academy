@@ -64,6 +64,13 @@ async function del(path, token) {
   return res.json()
 }
 
+async function getBlob(path, token) {
+  const h = await headers(token)
+  const res = await fetch(`${BASE}${path}`, { headers: h })
+  if (!res.ok) throw new Error(`GET ${path} → ${res.status}`)
+  return res.blob()
+}
+
 export const api = {
   curriculum: {
     subjects:       ()                    => get('/api/curriculum/subjects'),
@@ -117,6 +124,8 @@ export const api = {
     create:   (body, token)    => post('/api/account/me', body, token),
     update:   (body, token)    => patch('/api/account/me', body, token),
     birthDate: (body, token)   => post('/api/account/me/birth-date', body, token),
+    exportData: (token)        => getBlob('/api/account/me/export', token),
+    remove:   (token)          => del('/api/account/me?confirm=DELETE', token),
     subjects: (token)          => get('/api/account/me/subjects', token),
     enrol:    (sid, token)     => post(`/api/account/me/subjects/${sid}`, {}, token),
   },
