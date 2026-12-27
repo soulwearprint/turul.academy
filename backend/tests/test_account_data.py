@@ -51,7 +51,11 @@ class ExportTests(unittest.TestCase):
 
     def test_the_table_list_matches_the_migrations(self):
         root = os.path.join(os.path.dirname(__file__), "..", "..", "database", "migrations")
-        sql = " ".join(open(os.path.join(root, f), encoding="utf8").read() for f in sorted(os.listdir(root)))
+        parts = []
+        for f in sorted(os.listdir(root)):
+            with open(os.path.join(root, f), encoding="utf8") as fh:
+                parts.append(fh.read())
+        sql = " ".join(parts)
         for table, _ in A.USER_TABLES:
             self.assertIn(table, sql, table)
 

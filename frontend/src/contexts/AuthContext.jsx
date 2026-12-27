@@ -32,12 +32,18 @@ export function AuthProvider({ children }) {
     if (error) throw error
   }
 
+  // A child signs in with a code; the backend returns a normal Supabase session, which is installed here.
+  async function signInWithTokens({ access_token, refresh_token }) {
+    const { error } = await supabase.auth.setSession({ access_token, refresh_token })
+    if (error) throw error
+  }
+
   async function signOut() {
     await supabase.auth.signOut()
   }
 
   return (
-    <AuthContext.Provider value={{ session, profile, setProfile, loading, signInWithEmail, signUpWithEmail, signOut }}>
+    <AuthContext.Provider value={{ session, profile, setProfile, loading, signInWithEmail, signUpWithEmail, signInWithTokens, signOut }}>
       {children}
     </AuthContext.Provider>
   )

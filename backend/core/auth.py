@@ -25,6 +25,7 @@ def http() -> httpx.AsyncClient:
 class SupabaseUser:
     id: str
     email: str
+    email_confirmed: bool = False
     role: str = "student"
 
 
@@ -51,4 +52,5 @@ async def get_current_user(
     return SupabaseUser(
         id=data["id"],
         email=data.get("email", ""),
+        email_confirmed=bool(data.get("email_confirmed_at")),
     )

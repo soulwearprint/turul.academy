@@ -8,22 +8,24 @@ idea when a session gets archived." Added 2026-07-07._
 
 - **TODO: Terms page.** None exists; the sign-in page no longer asks people to accept one. Hungarian and English, next
   to `/privacy` (same pattern: `frontend/src/content/privacy.js`, `PrivacyPage.jsx`, a parity test).
-- **TODO: Delete data page, reached from Profile.** Today only „Összes haladás törlése” exists; deleting the account
-  means an email to support. Wanted: delete the account and everything in it, and save a copy of the data first. Most
-  user tables go with the `auth.users` row (`ON DELETE CASCADE`); `content_reports` stay without the user. Then update
-  the „Hogyan törölheted az adataidat?” section of the privacy page in both languages.
-- **TO THINK ABOUT: child accounts under a parent's account.** Most users are under 18, and a child using the parent's
-  own account is not elegant. Not decided. A possible shape:
-  - The parent signs up with their own email, confirms it, consents, and adds one or more children (nickname, grade).
-  - Each child has their own sign-in without an email address, for example a nickname and a code, or a QR code the parent
-    shows once, and their own progress and Turul.
-  - The parent sees the progress, can reset the code, withdraw consent, and delete the child's account.
-  - To decide: how a child signs in on Supabase Auth, what the parent may see of an older pupil, what happens at 16
-    (hand the account over to the pupil), and how existing accounts move.
-  - This would replace the tick box at sign-up („Elmúltam 16 éves, vagy a szülőm…”), which is weak proof of consent.
-    **Before pupils are invited**, either this or a confirmation email to the parent has to exist. `parent_email` and
-    `parental_consent_at` are already in `user_profiles`; the under-13 check in `account.py` needs a birth year, which
-    the app does not ask for.
+- **DONE (PR #22, 2026-12-26): Delete data page.** Profile → „Adataim törlése”: download a JSON copy, then delete the account
+  (`backend/core/account_data.py`, written for a target user so a parent can reuse it for a child). Error-report comments are
+  blanked on deletion; the privacy page is updated. Deletion has only been tested against stand-ins: try it once on a throwaway account.
+- **DONE (PR #21, #22): consent and age fields are server-only** (v12, v13 applied 2026-12-26) and the app asks once for birth
+  month and year (`/age`, `POST /api/account/me/birth-date`, set once).
+- **IN REVIEW: child accounts** (decisions by the owner, 2026-12-26; spec: project file `child-accounts/spec.md`).
+  A child is a **separate Supabase Auth user** (own `auth.users` and `user_profiles` row, own progress and Turul), linked to the
+  parent only by `guardianships` (v14). Sign-in: one 10-character code (text or QR, shown once); the backend finds the child by a
+  keyed hash, signs the Auth user in with a password derived from the code, and returns the session. Parent sees totals only
+  (no per-answer data). Handover at 16 is **not built yet**. Built: parent page `/family`, `POST /api/child/login`,
+  `/api/family/*` (add, new code, summary, pause/resume consent, export, delete), `/c#CODE` QR link.
+  - **Needs a live check before it is switched on:** (1) set `CHILD_CODE_PEPPER` (Railway) and apply v14; (2) whether Supabase accepts
+    the throwaway address domain (`CHILD_EMAIL_DOMAIN`, default `child.invalid`) and never mails it; (3) email confirmation must be
+    on for parents (the endpoint refuses unconfirmed parents); (4) the consent text is a **draft** and needs a lawyer.
+  - **Open:** handover at 16 (child adds own email and consent, guardianship ends); a suspended child's already-issued token works
+    until it expires (up to 1 h); code login rate limit is in memory per instance; the sign-up tick box stays until the parent flow is
+    the only way in for under-16s; Terms page; whether Hungary's digital consent age is 16 (unverified), and whether email
+    confirmation is enough proof of guardianship (ask a lawyer / NAIH).
 
 ## Product features
 

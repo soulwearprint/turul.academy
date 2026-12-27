@@ -78,7 +78,7 @@ export const privacy = {
         'Ha úgy érzed, hogy nem bánunk jól az adataiddal, panaszt tehetsz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH, naih.hu).',
       ] },
       { id: 'age', title: `Ha még nem vagy ${MINIMUM_AGE_ALONE} éves`, body: [
-        `${MINIMUM_AGE_ALONE} éves kor alatt a szülődnek vagy a gondviselődnek kell létrehoznia a fiókodat a saját e-mail-címével, és neki kell hozzájárulnia az adataid kezeléséhez. Bármikor visszavonhatja a hozzájárulását, megnézheti az adataidat, vagy kérheti a törlésüket: ${CONTACT_EMAIL}.`,
+        `${MINIMUM_AGE_ALONE} éves kor alatt a szülődnek vagy a gondviselődnek kell létrehoznia a fiókodat: a saját fiókjából (Profil → Gyerekek) külön fiókot nyit neked, e-mail-cím nélkül, kóddal vagy QR-kóddal lépsz be. Ő adja a hozzájárulást az adataid kezeléséhez, látja a haladásod összesítőjét (tanulási idő, elvégzett leckék, kvízátlag, a válaszaidat nem), visszavonhatja a hozzájárulását (ilyenkor a fiókod szünetel), másolatot kérhet az adataidról, és törölheti a fiókodat. Segítségért írj a ${CONTACT_EMAIL} címre.`,
         'Ha kiderül, hogy valaki ilyen hozzájárulás nélkül regisztrált, töröljük a fiókját.',
       ] },
       { id: 'changes', title: 'Ha ez a tájékoztató változik', body: [
@@ -147,7 +147,7 @@ export const privacy = {
         'If you feel we do not treat your data properly, you can complain to the Hungarian data protection authority (NAIH, naih.hu).',
       ] },
       { id: 'age', title: `If you are under ${MINIMUM_AGE_ALONE}`, body: [
-        `If you are under ${MINIMUM_AGE_ALONE}, your parent or guardian has to create your account with their own email address and consent to the use of your data. They can withdraw their consent, see your data or ask us to delete it at any time: ${CONTACT_EMAIL}.`,
+        `If you are under ${MINIMUM_AGE_ALONE}, your parent or guardian has to create your account: from their own account (Profile → Children) they open a separate account for you, with no email address; you sign in with a code or a QR code. They give the consent to the use of your data, see a summary of your progress (study time, lessons done, quiz average, not your answers), can withdraw their consent (your account is then paused), ask for a copy of your data and delete your account. For help write to ${CONTACT_EMAIL}.`,
         'If we find out that someone signed up without this consent, we delete their account.',
       ] },
       { id: 'changes', title: 'If this policy changes', body: [

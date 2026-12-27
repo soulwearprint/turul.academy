@@ -24,6 +24,8 @@ import ReportQueuePage from './pages/ReportQueuePage'
 import PrivacyPage from './pages/PrivacyPage'
 import AgePage from './pages/AgePage'
 import DeleteDataPage from './pages/DeleteDataPage'
+import FamilyPage from './pages/FamilyPage'
+import ChildLoginPage from './pages/ChildLoginPage'
 
 function RequireAuth({ children }) {
   const { session, loading } = useAuth()
@@ -50,6 +52,9 @@ export default function App() {
             {/* Public */}
             <Route path="/login" element={<RedirectIfAuth><LoginPage /></RedirectIfAuth>} />
             <Route path="/privacy" element={<PrivacyPage />} />
+            {/* Not wrapped in RedirectIfAuth: a child may open the QR link on a device where a parent is signed in */}
+            <Route path="/child-login" element={<ChildLoginPage />} />
+            <Route path="/c" element={<ChildLoginPage />} />
 
             {/* Protected */}
             <Route path="/" element={<RequireAuth><HomePage /></RequireAuth>} />
@@ -65,6 +70,7 @@ export default function App() {
             <Route path="/admin/reports" element={<RequireAuth><ReportQueuePage /></RequireAuth>} />
             <Route path="/turul" element={<RequireAuth><TurulCompanionPage /></RequireAuth>} />
             <Route path="/profile" element={<RequireAuth><ProfilePage /></RequireAuth>} />
+            <Route path="/family" element={<RequireAuth><FamilyPage /></RequireAuth>} />
             <Route path="/profile/delete" element={<RequireAuth><DeleteDataPage /></RequireAuth>} />
 
             {/* NAT 3-tier content (preview — topics still is_active=false) */}

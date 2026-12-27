@@ -120,6 +120,10 @@ export default function LoginPage() {
         </div>
 
         <p className="text-center text-sm mt-6">
+          <Link to="/child-login" className="text-turul-blue font-semibold underline underline-offset-2">{t('child.link')}</Link>
+        </p>
+
+        <p className="text-center text-sm mt-3">
           <Link to="/privacy" className="text-slate-500 underline underline-offset-2">{t('privacy.link')}</Link>
         </p>
       </div>
