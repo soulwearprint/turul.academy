@@ -39,10 +39,12 @@ npm run dev
 ```
 
 ## Deploying the website
+**Every release on `main` includes this manual deploy (owner, 2026-12-27); a release is not finished until production is READY. Feature branches need no deployment** (same rule as Kriton and Turul APP: `docs/BranchingAndRelease.md` in those repos).
+
 No push deploys it (owner, 2026-12-26): Academy, Turul and Kriton share 100 Vercel deployments in 24 hours and kept running out. After a merge into `main` that changes `frontend/`:
 1. Before merging, run `npm run build` in `frontend/`: no Vercel check does it any more.
 2. Vercel dashboard → `turul-academy` → Deployments → Create Deployment → `main` (or the Vercel connector's `create_deployment` with `target: production`).
-3. Wait for READY and open the site. "Deployment rate limited" means try again later.
+3. Use the full commit sha of `main` as `gitSource` (github, soulwearprint, turul.academy). Wait for READY and open the site, and write down the commit now live. "Deployment rate limited" means try again later.
 
 A preview of a branch is made the same way, without production.
 
